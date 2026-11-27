@@ -1,0 +1,12 @@
+
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/crash.log
