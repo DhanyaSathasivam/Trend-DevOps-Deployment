@@ -43,6 +43,21 @@ pipeline {
                 sh 'docker push $DOCKER_IMAGE:latest'
             }
         }
+	
+	stage('Deploy to EKS') {
+    	     steps {
+        	sh '''
+            	kubectl set image deployment/trend-app \
+            	trend-app=$DOCKER_IMAGE:$BUILD_NUMBER \
+            	--namespace default
+
+            	kubectl rollout status deployment/trend-app \
+                --namespace default \
+                --timeout=180s
+                '''
+              }
+         }
+
     }
 
     post {
