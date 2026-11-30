@@ -1,12 +1,20 @@
 
+# Node.js
 node_modules/
+
+# Environment files and secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-terraform/.terraform/
-terraform/*.tfstate
-terraform/*.tfstate.*
-terraform/*.tfplan
-terraform/crash.log
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
