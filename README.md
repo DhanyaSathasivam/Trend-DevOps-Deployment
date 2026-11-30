@@ -1,91 +1,70 @@
-DevOps Practice Project – Dist Directory
+# Trendify – React Application Deployment on AWS EKS
 
-This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
+## Project Overview
+This project demonstrates the deployment of a React-based Trendify application using Docker, Jenkins CI/CD, Terraform, AWS EKS and Kubernetes. Prometheus and Grafana are used for monitoring.
 
-It is intentionally structured to help learners focus on CI/CD pipelines, hosting, containerization, and infrastructure setup rather than application development.
+## Technologies Used
+- AWS EC2, VPC, IAM, EKS
+- Terraform
+- Docker and Docker Hub
+- Jenkins
+- Kubernetes
+- Prometheus
+- Grafana
+- Git and GitHub
 
-📁 What This Repository Contains
+## Architecture
+1. Application source code is stored in GitHub.
+2. Docker builds the application image.
+3. Jenkins automates the build and deployment pipeline.
+4. Docker images are pushed to Docker Hub.
+5. Kubernetes deploys the application on AWS EKS.
+6. A LoadBalancer exposes the application externally.
+7. Prometheus collects cluster metrics.
+8. Grafana visualizes CPU, memory and pod metrics.
 
-dist/ – Compiled and production-ready static files
+## Deployment Details
 
-HTML
+### Docker
+- Dockerized the application using a Dockerfile.
+- Built and pushed the image to Docker Hub.
+- Repository: https://hub.docker.com/r/dhanyasathasivam/trend-app
 
-CSS
+### Jenkins CI/CD
+Pipeline stages:
+1. Checkout
+2. Build Docker Image
+3. Login to Docker Hub
+4. Push Docker Image
+5. Deploy to EKS
 
-JavaScript
+### AWS EKS and Kubernetes
+- EKS cluster: `trend-eks`
+- Worker nodes: 2
+- Application deployment: `trend-app`
+- Replicas: 2
+- Service: `trend-service`
+- Service type: LoadBalancer
+- Container port: 3000
 
-Assets (images, fonts, etc.)
+### Monitoring
+Prometheus and Grafana were deployed in the `monitoring` namespace.
 
-These files are ready to deploy to:
+Grafana dashboard panels:
+- Node CPU Usage
+- Node Memory Usage
+- Kubernetes Pods by Namespace
+- Trend App Running Pods
 
-Web servers (Nginx / Apache)
+### Terraform
+Terraform configuration provisions the Jenkins infrastructure, including VPC, subnet, Internet Gateway, route table, security group, IAM role and EC2 instance.
 
-Cloud platforms (AWS S3, Azure Blob, GCP Storage)
+## Screenshots
 
-Containerized environments (Docker + Nginx)
+Screenshots are available in the `screenshots/` directory.
 
-Kubernetes clusters
+## Application
+The application is exposed through an AWS Kubernetes LoadBalancer.
 
-CI/CD pipeline demonstrations
-
-🎯 Purpose of This Repository
-
-This repository is designed for:
-
-DevOps beginners
-
-CI/CD practice
-
-Deployment pipeline testing
-
-Docker & Kubernetes deployment exercises
-
-Web server configuration practice
-
-Reverse proxy and load balancer setup
-
-The goal is to simulate real-world deployment scenarios using already built application files.
-
-❓ Why is there NO package.json?
-
-You may notice that this repository does not include:
-
-package.json
-
-node_modules
-
-Source code (src/)
-
-Build tools configuration
-
-✅ Reason:
-
-This repository only contains the final production build output (dist), not the development source code.
-
-In a typical project:
-
-Developers write source code.
-
-The project is built using tools like:
-
-Node.js
-
-Webpack
-
-Vite
-
-React (or other frameworks)
-
-A dist/ folder is generated.
-
-Only the production build is deployed to servers.
-
-This repository represents step 4 only.
-
-Since this is already the compiled output:
-
-No dependencies are required
-
-No build process is required
-
-No package.json is needed
+## Conclusion
+Successfully deployed the Trendify application on AWS EKS using Docker, Jenkins CI/CD and Kubernetes, with Prometheus and Grafana for monitoring.
